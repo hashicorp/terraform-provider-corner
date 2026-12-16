@@ -6,6 +6,10 @@ default: testacc
 testacc:
 	TF_ACC=1 go test ./... -v $(TESTARGS) -timeout 120m -count 1
 
+# See https://golangci-lint.run/
+lint:
+	golangci-lint run
+
 fmt:
 	gofmt -w $(GOFMT_FILES)
 
@@ -22,4 +26,4 @@ vet:
 generate:
 	cd tools; go generate ./...
 
-.PHONY: testacc vet fmt
+.PHONY: lint generate fmt vet testacc
